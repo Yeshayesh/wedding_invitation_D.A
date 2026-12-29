@@ -1342,26 +1342,15 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
       <p class="lede" style="margin-top:12px">Kindly respond at your earliest convenience</p>
     </div>
 
-    <form class="rsvp-form" id="rsvpForm" novalidate>
-      <div class="field">
-        <label for="guestName">YOUR NAME</label>
-        <input id="guestName" name="guest_name" type="text" autocomplete="name" placeholder="Enter your full name" required>
-      </div>
-      <div class="field">
-        <label for="guestMsg">MESSAGE FOR THE COUPLE <span style="opacity:.6">(OPTIONAL)</span></label>
-        <textarea id="guestMsg" name="message" placeholder="Your wishes for Dexter &amp; Ana"></textarea>
-      </div>
+    <form action="https://formsubmit.io/f/f92e210e-0fa2-42f2-9b7f-3c1f1ae0518e" method="POST">
+  <input type="text" name="YOUR NAME" required>
+  <input type="text" name="MESSAGE TO THE COUPLE">
 
-      <div class="choice">
-        <button type="submit" class="btn btn-accept" data-answer="Joyfully Accepts">
-          JOYFULLY ACCEPT<small>I'll be there</small>
-        </button>
-        <button type="submit" class="btn btn-decline" data-answer="Regretfully Declines">
-          REGRETFULLY DECLINE<small>Unable to attend</small>
-        </button>
-      </div>
-      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-    </form>
+  <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
+  <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
+
+  <button type="submit">Submit</button>
+</form>
 
     <div class="thanks" id="thanks" role="status">
       <p class="script" id="thanksTitle">Thank you!</p>
