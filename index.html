@@ -1373,28 +1373,32 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
       <p class="lede" style="margin-top:12px">Kindly respond at your earliest convenience</p>
     </div>
 
-    <form id="rsvpForm" class="rsvp-form" novalidate>
+    <form id="rsvpForm" class="rsvp-form"
+          action="https://formsubmit.io/f/f92e210e-0fa2-42f2-9b7f-3c1f1ae0518e"
+          method="POST">
       <div class="field">
         <label for="guest_name">YOUR NAME</label>
-        <input id="guest_name" name="guest_name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <input id="guest_name" name="YOUR NAME" type="text" placeholder="Enter your full name" autocomplete="name" required>
       </div>
       <div class="field">
         <label for="message">MESSAGE TO THE COUPLE <span class="optional">(OPTIONAL)</span></label>
-        <textarea id="message" name="message" placeholder="Write a short message..."></textarea>
+        <textarea id="message" name="MESSAGE TO THE COUPLE" placeholder="Write a short message..."></textarea>
       </div>
       <fieldset class="attendance-field">
         <legend>WILL YOU BE JOINING US?</legend>
         <label class="attendance-option">
-          <input type="radio" name="attendance" value="Joyfully Accepts" required>
+          <input type="radio" name="Radio group" value="Yes, I'll attend" required>
           <span class="custom-radio" aria-hidden="true"></span>
           <span><strong>Joyfully accepts</strong><small>We look forward to celebrating with you.</small></span>
         </label>
         <label class="attendance-option">
-          <input type="radio" name="attendance" value="Regretfully Declines" required>
+          <input type="radio" name="Radio group" value="No, I can't make it" required>
           <span class="custom-radio" aria-hidden="true"></span>
           <span><strong>Regretfully declines</strong><small>Thank you for letting us know.</small></span>
         </label>
       </fieldset>
+      <!-- Honeypot: keep this field empty and hidden from guests. -->
+      <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       <button class="btn btn-accept submit-rsvp" type="submit">
         <span class="submit-label">SEND MY RESPONSE</span><span class="submit-arrow" aria-hidden="true">✦</span>
@@ -1419,11 +1423,6 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
 /* =====================================================================
    SETTINGS — edit these
    ===================================================================== */
-
-/* Where RSVP answers are sent.
-   FormSubmit will send a one-time activation email to this inbox.
-   Click its activation link; after that, guest RSVPs will be delivered there. */
-const RSVP_EMAIL = "princessyeshaabesamis@gmail.com";
 
 /* When you have the date, put it here, e.g. "2027-02-13T15:00:00+08:00"
    (+08:00 = Philippine time). Leave "" to hide the countdown. */
@@ -1510,82 +1509,18 @@ if (!reduce) {
 })();
 
 /* --- RSVP --- */
-const form   = document.getElementById("rsvpForm");
-const msg    = document.getElementById("formMsg");
-const thanks = document.getElementById("thanks");
-
-function showThanks(ans) {
-  const yes = ans === "Joyfully Accepts";
-  document.getElementById("thanksTitle").textContent = yes ? "See you there!" : "Thank you!";
-  document.getElementById("thanksText").textContent = yes
-    ? "Your response has been sent. We can't wait to celebrate with you!"
-    : "Your response has been sent. Thank you for letting us know.";
-  form.style.display = "none";
-  thanks.classList.add("show");
+// Use the working FormSubmit.io HTML form endpoint directly.
+// Do not call preventDefault() or fetch() here: the browser must submit
+// the form as a normal POST so FormSubmit.io can process it.
+const rsvpForm = document.getElementById("rsvpForm");
+if (rsvpForm) {
+  rsvpForm.addEventListener("submit", () => {
+    const submitButton = rsvpForm.querySelector('button[type="submit"]');
+    const label = submitButton?.querySelector(".submit-label");
+    if (label) label.textContent = "SENDING...";
+    if (submitButton) submitButton.disabled = true;
+  });
 }
-
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const guestName = form.elements.namedItem("guest_name").value.trim();
-  const guestMessage = form.elements.namedItem("message").value.trim();
-  const selectedAttendance = form.querySelector('input[name="attendance"]:checked');
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  if (!guestName) {
-    msg.textContent = "Please enter your name before submitting.";
-    form.elements.namedItem("guest_name").focus();
-    return;
-  }
-  if (!selectedAttendance) {
-    msg.textContent = "Please select whether you can attend.";
-    return;
-  }
-
-  const answer = selectedAttendance.value;
-  const data = {
-    _subject: `Wedding RSVP — ${guestName} — ${answer}`,
-    _template: "table",
-    _captcha: "false",
-    "Guest name": guestName,
-    "Attendance": answer,
-    "Message": guestMessage || "—"
-  };
-
-  submitButton.disabled = true;
-  submitButton.querySelector(".submit-label").textContent = "SENDING...";
-  msg.textContent = "Sending your response…";
-
-  try {
-    const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(RSVP_EMAIL), {
-      method: "POST",
-      headers: {"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify(data)
-    });
-    const result = await res.json().catch(() => null);
-    if (!res.ok || !result || String(result.success).toLowerCase() !== "true") {
-      throw new Error(result?.message || `The RSVP service returned an unexpected response (HTTP ${res.status}).`);
-    }
-    msg.textContent = "";
-    showThanks(answer);
-    form.reset();
-  } catch (err) {
-    msg.textContent = "Your RSVP was not sent: " + (err?.message || "Unknown connection error.");
-    console.error("RSVP submission failed:", err);
-  } finally {
-    submitButton.disabled = false;
-    submitButton.querySelector(".submit-label").textContent = "SEND MY RESPONSE";
-  }
-});
-
-document.getElementById("changeAnswer").addEventListener("click", () => {
-  thanks.classList.remove("show");
-  form.style.display = "";
-  msg.textContent = "";
-});
-
-/* Do not show a saved response as successfully submitted on a different visit.
-   A fresh form lets guests update or correct their RSVP. */
-try { localStorage.removeItem("rsvp-dexter-ana"); } catch (_) {}
 
 </script>
 
