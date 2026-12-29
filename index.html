@@ -901,6 +901,37 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
     var(--ivory);
 }
 
+
+/* ===== RSVP FORM — BURGUNDY & ANTIQUE GOLD ===== */
+.rsvp-form{width:100%;max-width:430px;margin:34px auto 0;padding:28px 26px 24px;text-align:left;border:1px solid rgba(232,213,163,.55);outline:1px solid rgba(232,213,163,.18);outline-offset:5px;background:linear-gradient(145deg,rgba(255,252,246,.075),rgba(255,252,246,.025));box-shadow:0 18px 45px rgba(20,3,9,.18),inset 0 1px rgba(255,255,255,.06)}
+.rsvp-form .field{margin-bottom:24px}
+.rsvp-form .field label,.attendance-field legend{display:block;margin-bottom:10px;color:var(--gold-lt);font-family:var(--display);font-size:10px;letter-spacing:.25em}
+.rsvp-form .optional{color:rgba(232,213,163,.62);font-size:8px;letter-spacing:.12em}
+.rsvp-form .field input,.rsvp-form .field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(232,213,163,.34);border-radius:2px;background:rgba(20,3,9,.18);color:var(--ivory);font-family:var(--serif);font-size:18px;outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.rsvp-form .field textarea{min-height:92px;resize:vertical}
+.rsvp-form .field input::placeholder,.rsvp-form .field textarea::placeholder{color:rgba(244,233,223,.52);font-style:italic}
+.rsvp-form .field input:focus,.rsvp-form .field textarea:focus{border-color:var(--gold);background:rgba(20,3,9,.28);box-shadow:0 0 0 3px rgba(184,146,74,.12)}
+.attendance-field{min-width:0;margin:4px 0 0;padding:0;border:0}
+.attendance-field legend{margin-bottom:12px}
+.attendance-option{position:relative;display:flex;align-items:center;gap:13px;margin:0 0 10px;padding:14px 15px;border:1px solid rgba(232,213,163,.3);background:rgba(20,3,9,.13);cursor:pointer;transition:border-color .25s,background .25s,transform .2s}
+.attendance-option:hover{border-color:rgba(232,213,163,.78);background:rgba(255,255,255,.055);transform:translateY(-1px)}
+.attendance-option input{position:absolute;width:1px;height:1px;opacity:0}
+.custom-radio{flex:0 0 17px;width:17px;height:17px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.custom-radio:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-lt);transform:scale(0);transition:transform .18s}
+.attendance-option:has(input:checked){border-color:var(--gold);background:rgba(184,146,74,.12)}
+.attendance-option input:checked+.custom-radio:after{transform:scale(1)}
+.attendance-option input:focus-visible+.custom-radio{outline:2px solid var(--gold-lt);outline-offset:4px}
+.attendance-option strong{display:block;color:var(--ivory);font-family:var(--serif);font-size:19px;font-weight:500}
+.attendance-option small{display:block;margin-top:2px;color:rgba(244,233,223,.68);font-family:var(--serif);font-size:14px;font-style:italic}
+.rsvp-form .form-msg{min-height:22px;margin:12px 0 8px;color:#f1d6cf;text-align:center;font-size:15px}
+.submit-rsvp{display:flex;align-items:center;justify-content:center;gap:13px;width:100%;min-height:54px;margin-top:8px;padding:15px 18px;background:linear-gradient(110deg,#b38a42,#ecd69d 45%,#c49a4c 70%,#e6cf95);color:#350B18;border:1px solid #ecd69d;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.submit-rsvp:hover{box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.submit-rsvp .submit-label{font-family:var(--display);font-size:10px;letter-spacing:.25em}
+.submit-arrow{font-size:15px}
+.submit-rsvp[disabled]{opacity:.65;cursor:wait}
+.rsvp-form .form-msg:empty{display:none}
+@media(max-width:560px){.rsvp-form{padding:23px 17px 20px}}
+
 </style>
 </head>
 
@@ -1342,16 +1373,32 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
       <p class="lede" style="margin-top:12px">Kindly respond at your earliest convenience</p>
     </div>
 
-    <form action="https://formsubmit.io/f/f92e210e-0fa2-42f2-9b7f-3c1f1ae0518e" method="POST">
-      <input type="text" name="YOUR NAME" required>
-      <input type="text" name="MESSAGE TO THE COUPLE">
-      <label><input type="radio" name="Radio group" value="Yes, I&#39;ll attend" required> Yes, I&#39;ll attend</label>
-      <label><input type="radio" name="Radio group" value="No, I can&#39;t make it" required> No, I can&#39;t make it</label>
-    
-      <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
-      <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
-    
-      <button type="submit">Submit</button>
+    <form id="rsvpForm" class="rsvp-form" novalidate>
+      <div class="field">
+        <label for="guest_name">YOUR NAME</label>
+        <input id="guest_name" name="guest_name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="message">MESSAGE TO THE COUPLE <span class="optional">(OPTIONAL)</span></label>
+        <textarea id="message" name="message" placeholder="Write a short message..."></textarea>
+      </div>
+      <fieldset class="attendance-field">
+        <legend>WILL YOU BE JOINING US?</legend>
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="Joyfully Accepts" required>
+          <span class="custom-radio" aria-hidden="true"></span>
+          <span><strong>Joyfully accepts</strong><small>We look forward to celebrating with you.</small></span>
+        </label>
+        <label class="attendance-option">
+          <input type="radio" name="attendance" value="Regretfully Declines" required>
+          <span class="custom-radio" aria-hidden="true"></span>
+          <span><strong>Regretfully declines</strong><small>Thank you for letting us know.</small></span>
+        </label>
+      </fieldset>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <button class="btn btn-accept submit-rsvp" type="submit">
+        <span class="submit-label">SEND MY RESPONSE</span><span class="submit-arrow" aria-hidden="true">✦</span>
+      </button>
     </form>
 
     <div class="thanks" id="thanks" role="status">
@@ -1479,19 +1526,22 @@ function showThanks(ans) {
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  const submitter = e.submitter;
-  const answer = submitter?.dataset.answer || "Joyfully Accepts";
   const guestName = form.elements.namedItem("guest_name").value.trim();
   const guestMessage = form.elements.namedItem("message").value.trim();
-  const btns = form.querySelectorAll("button[type=submit]");
+  const selectedAttendance = form.querySelector('input[name="attendance"]:checked');
+  const submitButton = form.querySelector('button[type="submit"]');
 
   if (!guestName) {
-    msg.style.color = "#F2DFE2";
     msg.textContent = "Please enter your name before submitting.";
     form.elements.namedItem("guest_name").focus();
     return;
   }
+  if (!selectedAttendance) {
+    msg.textContent = "Please select whether you can attend.";
+    return;
+  }
 
+  const answer = selectedAttendance.value;
   const data = {
     _subject: `Wedding RSVP — ${guestName} — ${answer}`,
     _template: "table",
@@ -1501,37 +1551,29 @@ form.addEventListener("submit", async e => {
     "Message": guestMessage || "—"
   };
 
-  btns.forEach(b => b.disabled = true);
-  msg.style.color = "#F1E2E2";
+  submitButton.disabled = true;
+  submitButton.querySelector(".submit-label").textContent = "SENDING...";
   msg.textContent = "Sending your response…";
 
   try {
     const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(RSVP_EMAIL), {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
+      headers: {"Content-Type":"application/json","Accept":"application/json"},
       body: JSON.stringify(data)
     });
-
-    // FormSubmit can return HTTP 200 even when it refuses a submission,
-    // so check its success value explicitly rather than relying on res.ok.
     const result = await res.json().catch(() => null);
     if (!res.ok || !result || String(result.success).toLowerCase() !== "true") {
       throw new Error(result?.message || `The RSVP service returned an unexpected response (HTTP ${res.status}).`);
     }
-
     msg.textContent = "";
     showThanks(answer);
     form.reset();
   } catch (err) {
-    msg.style.color = "#F2DFE2";
-    const detail = err && err.message ? err.message : "Unknown connection error.";
-    msg.textContent = "Your RSVP was not sent: " + detail;
+    msg.textContent = "Your RSVP was not sent: " + (err?.message || "Unknown connection error.");
     console.error("RSVP submission failed:", err);
   } finally {
-    btns.forEach(b => b.disabled = false);
+    submitButton.disabled = false;
+    submitButton.querySelector(".submit-label").textContent = "SEND MY RESPONSE";
   }
 });
 
