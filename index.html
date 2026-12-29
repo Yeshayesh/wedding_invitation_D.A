@@ -1343,14 +1343,16 @@ body { background-image: var(--deco), radial-gradient(ellipse at 50% 0%, #FFFCF6
     </div>
 
     <form action="https://formsubmit.io/f/f92e210e-0fa2-42f2-9b7f-3c1f1ae0518e" method="POST">
-  <input type="text" name="YOUR NAME" required>
-  <input type="text" name="MESSAGE TO THE COUPLE">
-
-  <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
-  <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
-
-  <button type="submit">Submit</button>
-</form>
+      <input type="text" name="YOUR NAME" required>
+      <input type="text" name="MESSAGE TO THE COUPLE">
+      <label><input type="radio" name="Radio group" value="Yes, I&#39;ll attend" required> Yes, I&#39;ll attend</label>
+      <label><input type="radio" name="Radio group" value="No, I can&#39;t make it" required> No, I can&#39;t make it</label>
+    
+      <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
+      <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
+    
+      <button type="submit">Submit</button>
+    </form>
 
     <div class="thanks" id="thanks" role="status">
       <p class="script" id="thanksTitle">Thank you!</p>
